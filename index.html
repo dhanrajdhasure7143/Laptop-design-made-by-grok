@@ -34,16 +34,21 @@
       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
       display: grid;
       place-items: center;
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
+      min-height: 100vh;
     }
 
     .scene {
       position: relative;
       width: min(980px, 94vw);
-      aspect-ratio: 16/10;
-      display: grid;
-      place-items: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       isolation: isolate;
+      padding: 20px 0;
     }
 
     /* LAPTOP SHELL */
@@ -94,6 +99,8 @@
       filter: brightness(.98);
       box-shadow: inset 0 -3px 8px rgba(0, 0, 0, .22);
     }
+
+
 
     /* SCREEN LAYERS */
     .screen {
@@ -459,7 +466,8 @@
 
     .window-content {
       height: calc(100% - 32px);
-      overflow: auto;
+      overflow-y: auto;
+      overflow-x: hidden;
       padding: 16px;
     }
 
@@ -1153,12 +1161,13 @@
 
     @media (max-width: 720px) {
       .scene {
-        aspect-ratio: 10/15;
+        min-height: 100vh;
+        padding: 10px 0;
       }
 
       .laptop {
-        inset: auto 10% 6% -8%;
-        transform: scale(.98);
+        transform: scale(.85);
+        margin-bottom: 20px;
       }
 
       .lid {
@@ -1386,6 +1395,8 @@
       </div>
       <div class="hinge"></div>
       <div class="base"></div>
+
+
     </div>
   </div>
 
@@ -2471,13 +2482,17 @@ C:\\Users\\User> </div>
 
     // ===== Terminal Functions =====
     const terminalCommands = {
-      help: 'Available commands: help, dir, cls, echo, date, time, ver, exit',
+      help: 'Available commands: help, dir, cls, echo, date, time, ver, exit, calc, notepad, ipconfig, ping',
       dir: 'Directory of C:\\Users\\User\n\n📁 Documents\n📁 Pictures\n📁 Music\n📄 readme.txt\n\n4 File(s), 2 Dir(s)',
       cls: 'CLEAR',
       date: new Date().toDateString(),
       time: new Date().toTimeString(),
       ver: 'Microsoft Windows [Version 10.0.19041.1052]',
-      exit: 'Goodbye!'
+      exit: 'Goodbye!',
+      calc: 'Starting Calculator...',
+      notepad: 'Starting Notepad...',
+      ipconfig: 'Windows IP Configuration\n\nEthernet adapter Ethernet:\n   IPv4 Address: 192.168.1.100\n   Subnet Mask: 255.255.255.0\n   Default Gateway: 192.168.1.1',
+      ping: 'Usage: ping <hostname>\nExample: ping google.com'
     };
 
     function handleTerminalInput(e) {
@@ -2485,23 +2500,43 @@ C:\\Users\\User> </div>
 
       const input = e.target;
       const output = document.getElementById('terminalOutput');
-      const command = input.value.trim().toLowerCase();
+      const command = input.value.trim();
+      const commandLower = command.toLowerCase();
 
-      // Add command to output
-      output.textContent += input.value + '\n';
+      // Add command to output with prompt
+      output.textContent += command + '\n';
 
       // Process command
-      if (command === 'cls') {
+      if (commandLower === 'cls' || commandLower === 'clear') {
         output.textContent = 'Microsoft Windows [Version 10.0.19041.1052]\n(c) Microsoft Corporation. All rights reserved.\n\nC:\\Users\\User> ';
-      } else if (command === 'exit') {
-        closeWindow('terminal');
+      } else if (commandLower === 'exit') {
+        output.textContent += 'Closing terminal...\n';
+        setTimeout(() => closeWindow('terminal'), 1000);
         return;
-      } else if (terminalCommands[command]) {
-        output.textContent += terminalCommands[command] + '\n';
-      } else if (command.startsWith('echo ')) {
+      } else if (commandLower === 'calc') {
+        output.textContent += 'Starting Calculator...\n';
+        setTimeout(() => openApp('calculator'), 500);
+      } else if (commandLower === 'notepad') {
+        output.textContent += 'Starting Notepad...\n';
+        setTimeout(() => openApp('notepad'), 500);
+      } else if (commandLower.startsWith('ping ')) {
+        const target = command.substring(5).trim();
+        if (target) {
+          output.textContent += `Pinging ${target}...\n`;
+          output.textContent += `Reply from 142.250.191.14: bytes=32 time=12ms TTL=117\n`;
+          output.textContent += `Reply from 142.250.191.14: bytes=32 time=11ms TTL=117\n`;
+          output.textContent += `Reply from 142.250.191.14: bytes=32 time=13ms TTL=117\n`;
+          output.textContent += `\nPing statistics for ${target}:\n`;
+          output.textContent += `    Packets: Sent = 3, Received = 3, Lost = 0 (0% loss)\n`;
+        } else {
+          output.textContent += 'Usage: ping <hostname>\nExample: ping google.com\n';
+        }
+      } else if (terminalCommands[commandLower]) {
+        output.textContent += terminalCommands[commandLower] + '\n';
+      } else if (commandLower.startsWith('echo ')) {
         output.textContent += command.substring(5) + '\n';
-      } else if (command) {
-        output.textContent += `'${command}' is not recognized as an internal or external command.\n`;
+      } else if (command.trim()) {
+        output.textContent += `'${command}' is not recognized as an internal or external command,\noperable program or batch file.\n`;
       }
 
       output.textContent += '\nC:\\Users\\User> ';
