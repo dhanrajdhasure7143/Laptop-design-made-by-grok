@@ -1583,15 +1583,15 @@
 
     // ===== Notification System =====
     function showNotification(message, type = 'info', duration = 3000) {
-      const notification = document.createElement('div');
-      notification.className = `notification ${type}`;
-      notification.textContent = message;
+      // const notification = document.createElement('div');
+      // notification.className = `notification ${type}`;
+      // notification.textContent = message;
 
-      document.getElementById('notifications').appendChild(notification);
+      // document.getElementById('notifications').appendChild(notification);
 
-      setTimeout(() => {
-        notification.remove();
-      }, duration);
+      // setTimeout(() => {
+      //   notification.remove();
+      // }, duration);
     }
 
     // ===== Window Management =====
@@ -3373,6 +3373,8 @@ C:\\Users\\User> </div>
         showNotification('Please select an image file', 'error');
         return;
       }
+
+      console.log("Setting the wallpaper...")
 
       const reader = new FileReader();
       reader.onload = function (e) {
