@@ -1204,7 +1204,7 @@
               <div class="clock" aria-live="polite">
                 <div class="time" id="time">00:00</div>
                 <div class="date" id="date">—</div>
-                <div class="hint">Type your 4‑digit PIN then press <strong>Enter</strong></div>
+                <div class="hint">Type your 4‑digit PIN to unlock</div>
               </div>
               <div class="pin-only" id="pinPanel" aria-label="PIN entry">
                 <div class="bullets" aria-hidden="true">
@@ -1559,6 +1559,13 @@
       if (/^[0-9]$/.test(e.key) && pinBuffer.length < 4) {
         pinBuffer += e.key;
         updatePinDots();
+
+        // Auto-unlock when 4 digits are entered
+        if (pinBuffer.length === 4) {
+          setTimeout(() => {
+            tryUnlock();
+          }, 200); // Small delay for visual feedback
+        }
       } else if (e.key === 'Backspace') {
         pinBuffer = pinBuffer.slice(0, -1);
         updatePinDots();
