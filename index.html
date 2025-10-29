@@ -787,6 +787,345 @@
     }
 
     /* Responsive */
+    /* Search Panel */
+    .search-panel {
+      position: absolute;
+      top: 48px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      max-height: 400px;
+      background: var(--card);
+      border: 1px solid #ccc;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: none;
+      flex-direction: column;
+      z-index: 200;
+    }
+
+    .search-panel-header {
+      padding: 16px;
+      border-bottom: 1px solid #e0e0e0;
+      font-weight: 600;
+    }
+
+    .search-results {
+      flex: 1;
+      overflow-y: auto;
+      max-height: 300px;
+    }
+
+    .search-result-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: background .2s ease;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .search-result-item:hover {
+      background: #f8f8f8;
+    }
+
+    .search-result-icon {
+      font-size: 20px;
+      width: 24px;
+      text-align: center;
+    }
+
+    .search-result-info {
+      flex: 1;
+    }
+
+    .search-result-title {
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .search-result-description {
+      font-size: 12px;
+      color: #666;
+    }
+
+    /* Calendar Widget */
+    .calendar-widget {
+      position: absolute;
+      bottom: 50px;
+      right: 10px;
+      width: 280px;
+      background: var(--card);
+      border: 1px solid #ccc;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: none;
+      z-index: 150;
+      animation: slideUp 0.2s ease;
+    }
+
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .calendar-nav {
+      background: none;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .calendar-nav:hover {
+      background: #f0f0f0;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 1px;
+      background: #e0e0e0;
+      margin: 8px;
+    }
+
+    .calendar-day {
+      background: white;
+      padding: 8px;
+      text-align: center;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background .2s ease;
+    }
+
+    .calendar-day:hover {
+      background: #f0f0f0;
+    }
+
+    .calendar-day.today {
+      background: var(--accent);
+      color: white;
+    }
+
+    .calendar-day.other-month {
+      color: #ccc;
+    }
+
+    /* File Operations Context Menu */
+    .file-context-menu {
+      position: fixed;
+      background: var(--card);
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-shadow: var(--shadow);
+      padding: 4px 0;
+      min-width: 180px;
+      z-index: 1000;
+      display: none;
+    }
+
+    .file-context-item {
+      padding: 8px 16px;
+      cursor: pointer;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #333;
+    }
+
+    .file-context-item:hover {
+      background: var(--accent);
+      color: white;
+    }
+
+    .file-context-item.disabled {
+      color: #ccc;
+      cursor: not-allowed;
+    }
+
+    .file-context-item.disabled:hover {
+      background: transparent;
+      color: #ccc;
+    }
+
+    /* Custom Wallpaper Upload */
+    .wallpaper-upload {
+      display: none;
+    }
+
+    .wallpaper-preview {
+      width: 100px;
+      height: 60px;
+      border: 2px solid #ccc;
+      border-radius: 4px;
+      background-size: cover;
+      background-position: center;
+      cursor: pointer;
+      margin: 8px;
+      display: inline-block;
+      position: relative;
+    }
+
+    .wallpaper-preview.custom {
+      border-color: var(--accent);
+    }
+
+    .wallpaper-preview::after {
+      content: '✓';
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    .wallpaper-preview.selected::after {
+      display: flex;
+    }
+
+    /* File Rename Input */
+    .rename-input {
+      background: white;
+      border: 2px solid var(--accent);
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-size: 13px;
+      width: 100%;
+    }
+
+    /* Enhanced File List */
+    .file-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-bottom: 4px;
+      color: #333;
+      user-select: none;
+      position: relative;
+    }
+
+    .file-item:hover {
+      background: rgba(0, 120, 212, .1);
+    }
+
+    .file-item.selected {
+      background: rgba(0, 120, 212, .2);
+      border: 1px solid var(--accent);
+    }
+
+    .file-item.renaming {
+      background: rgba(0, 120, 212, .1);
+    }
+
+    .file-details {
+      flex: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .file-size {
+      font-size: 11px;
+      color: #666;
+    }
+
+    .file-date {
+      font-size: 11px;
+      color: #666;
+    }
+
+    /* Notification Settings */
+    .notification-settings {
+      position: absolute;
+      bottom: 50px;
+      right: 80px;
+      width: 300px;
+      background: var(--card);
+      border: 1px solid #ccc;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: none;
+      z-index: 150;
+      max-height: 350px;
+      overflow-y: auto;
+      animation: slideUp 0.2s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(10px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .notification-header {
+      padding: 16px;
+      border-bottom: 1px solid #e0e0e0;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .notification-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .notification-toggle {
+      width: 40px;
+      height: 20px;
+      background: #ccc;
+      border-radius: 10px;
+      position: relative;
+      cursor: pointer;
+      transition: background .2s ease;
+    }
+
+    .notification-toggle.on {
+      background: var(--accent);
+    }
+
+    .notification-toggle::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      background: white;
+      border-radius: 50%;
+      transition: transform .2s ease;
+    }
+
+    .notification-toggle.on::after {
+      transform: translateX(20px);
+    }
+
     @media (max-width: 720px) {
       .scene {
         aspect-ratio: 10/15;
@@ -806,6 +1145,14 @@
       }
 
       .start-menu {
+        width: 280px;
+      }
+
+      .search-panel {
+        width: 90vw;
+      }
+
+      .calendar-widget {
         width: 280px;
       }
     }
@@ -887,10 +1234,11 @@
                 </div>
 
                 <div class="system-tray">
-                  <div class="tray-icon" id="wifiIcon" title="WiFi">📶</div>
-                  <div class="tray-icon" id="volumeIcon" title="Volume">🔊</div>
+                  <div class="tray-icon" id="notificationIcon" title="Notifications">🔔</div>
+                  <div class="tray-icon" id="wifiIcon" title="WiFi">�</div>
+                  <div class="tray-icon" id="volumeIcon" title="Volume">�</div>
                   <div class="tray-icon" id="batteryIcon" title="Battery">🔋</div>
-                  <div id="taskbarTime">--:--</div>
+                  <div id="taskbarTime" style="cursor: pointer;" title="Calendar">--:--</div>
                 </div>
               </div>
 
@@ -943,6 +1291,59 @@
                 </div>
               </div>
 
+              <!-- Calendar Widget -->
+              <div class="calendar-widget" id="calendarWidget">
+                <div class="calendar-header">
+                  <button class="calendar-nav" id="prevMonth">‹</button>
+                  <span id="currentMonth">January 2024</span>
+                  <button class="calendar-nav" id="nextMonth">›</button>
+                </div>
+                <div class="calendar-grid" id="calendarGrid">
+                  <!-- Calendar days will be populated here -->
+                </div>
+              </div>
+
+              <!-- Notification Settings Panel -->
+              <div class="notification-settings" id="notificationSettings">
+                <div class="notification-header">
+                  <span>Notification Settings</span>
+                  <button onclick="closeNotificationSettings()"
+                    style="background: none; border: none; font-size: 16px; cursor: pointer;">✕</button>
+                </div>
+                <div class="notification-item">
+                  <div>
+                    <div style="font-weight: 500;">App Notifications</div>
+                    <div style="font-size: 12px; color: #666;">Show notifications when apps open/close</div>
+                  </div>
+                  <div class="notification-toggle on" id="appNotifications" onclick="toggleNotificationSetting('app')">
+                  </div>
+                </div>
+                <div class="notification-item">
+                  <div>
+                    <div style="font-weight: 500;">System Notifications</div>
+                    <div style="font-size: 12px; color: #666;">Show system status notifications</div>
+                  </div>
+                  <div class="notification-toggle on" id="systemNotifications"
+                    onclick="toggleNotificationSetting('system')"></div>
+                </div>
+                <div class="notification-item">
+                  <div>
+                    <div style="font-weight: 500;">File Operations</div>
+                    <div style="font-size: 12px; color: #666;">Show notifications for file operations</div>
+                  </div>
+                  <div class="notification-toggle on" id="fileNotifications"
+                    onclick="toggleNotificationSetting('file')"></div>
+                </div>
+                <div class="notification-item">
+                  <div>
+                    <div style="font-weight: 500;">Music Player</div>
+                    <div style="font-size: 12px; color: #666;">Show music player notifications</div>
+                  </div>
+                  <div class="notification-toggle on" id="musicNotifications"
+                    onclick="toggleNotificationSetting('music')"></div>
+                </div>
+              </div>
+
             </section>
 
           </div>
@@ -950,6 +1351,14 @@
       </div>
       <div class="hinge"></div>
       <div class="base"></div>
+    </div>
+  </div>
+
+  <!-- Search Panel -->
+  <div class="search-panel" id="searchPanel">
+    <div class="search-panel-header">Search Results</div>
+    <div class="search-results" id="searchResults">
+      <!-- Search results will be populated here -->
     </div>
   </div>
 
@@ -976,6 +1385,34 @@
     <div class="context-menu-item" data-action="display-settings">
       <span>🖥️</span>
       <span>Display settings</span>
+    </div>
+  </div>
+
+  <!-- File Context Menu -->
+  <div class="file-context-menu" id="fileContextMenu">
+    <div class="file-context-item" data-action="open">
+      <span>📂</span>
+      <span>Open</span>
+    </div>
+    <div class="file-context-item" data-action="rename">
+      <span>✏️</span>
+      <span>Rename</span>
+    </div>
+    <div class="file-context-item" data-action="copy">
+      <span>📋</span>
+      <span>Copy</span>
+    </div>
+    <div class="file-context-item" data-action="cut">
+      <span>✂️</span>
+      <span>Cut</span>
+    </div>
+    <div class="file-context-item" data-action="delete">
+      <span>🗑️</span>
+      <span>Delete</span>
+    </div>
+    <div class="file-context-item" data-action="properties">
+      <span>ℹ️</span>
+      <span>Properties</span>
     </div>
   </div>
 
@@ -1467,21 +1904,45 @@
               <button onclick="createNewFolder()">📁 New Folder</button>
             </div>
             <div id="filesList" style="flex: 1; padding: 16px; overflow-y: auto; background: white;">
-              <div class="file-item" onclick="openFolder('Documents')" style="display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 4px; cursor: pointer; margin-bottom: 4px; color: #333;">
+              <div class="file-item" data-file-type="folder" data-file-name="Documents" onclick="selectFile(this)" ondblclick="openFolder('Documents')" oncontextmenu="showFileContextMenu(event, this)">
                 <span style="font-size: 20px;">📁</span>
-                <span>Documents</span>
+                <div class="file-details">
+                  <span class="file-name">Documents</span>
+                  <div>
+                    <span class="file-size">--</span>
+                    <span class="file-date">Today</span>
+                  </div>
+                </div>
               </div>
-              <div class="file-item" onclick="openFolder('Pictures')" style="display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 4px; cursor: pointer; margin-bottom: 4px; color: #333;">
+              <div class="file-item" data-file-type="folder" data-file-name="Pictures" onclick="selectFile(this)" ondblclick="openFolder('Pictures')" oncontextmenu="showFileContextMenu(event, this)">
                 <span style="font-size: 20px;">📁</span>
-                <span>Pictures</span>
+                <div class="file-details">
+                  <span class="file-name">Pictures</span>
+                  <div>
+                    <span class="file-size">--</span>
+                    <span class="file-date">Today</span>
+                  </div>
+                </div>
               </div>
-              <div class="file-item" onclick="openFolder('Music')" style="display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 4px; cursor: pointer; margin-bottom: 4px; color: #333;">
+              <div class="file-item" data-file-type="folder" data-file-name="Music" onclick="selectFile(this)" ondblclick="openFolder('Music')" oncontextmenu="showFileContextMenu(event, this)">
                 <span style="font-size: 20px;">📁</span>
-                <span>Music</span>
+                <div class="file-details">
+                  <span class="file-name">Music</span>
+                  <div>
+                    <span class="file-size">--</span>
+                    <span class="file-date">Today</span>
+                  </div>
+                </div>
               </div>
-              <div class="file-item" onclick="openFile('readme.txt')" style="display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 4px; cursor: pointer; margin-bottom: 4px; color: #333;">
+              <div class="file-item" data-file-type="file" data-file-name="readme.txt" onclick="selectFile(this)" ondblclick="openFile('readme.txt')" oncontextmenu="showFileContextMenu(event, this)">
                 <span style="font-size: 20px;">📄</span>
-                <span>readme.txt</span>
+                <div class="file-details">
+                  <span class="file-name">readme.txt</span>
+                  <div>
+                    <span class="file-size">2.1 KB</span>
+                    <span class="file-date">Yesterday</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -2066,14 +2527,16 @@ C:\\Users\\User> </div>
               <div style="font-weight: 500;">Wallpaper</div>
               <div style="font-size: 12px; color: #666;">Choose your desktop background</div>
             </div>
-            <div style="display: flex; gap: 8px;">
-              <button onclick="setWallpaper('blue')" style="padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px; background: linear-gradient(45deg, #0078d4, #005a9e); color: white; cursor: pointer; border: none;">Blue</button>
-              <button onclick="setWallpaper('purple')" style="padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px; background: linear-gradient(45deg, #667eea, #764ba2); color: white; cursor: pointer; border: none;">Purple</button>
-              <button onclick="setWallpaper('green')" style="padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px; background: linear-gradient(45deg, #11998e, #38ef7d); color: white; cursor: pointer; border: none;">Green</button>
-              <button onclick="setWallpaper('orange')" style="padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px; background: linear-gradient(45deg, #f093fb, #f5576c); color: white; cursor: pointer; border: none;">Orange</button>
-              <button onclick="setWallpaper('dark')" style="padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px; background: linear-gradient(45deg, #2c3e50, #34495e); color: white; cursor: pointer; border: none;">Dark</button>
-              <button onclick="setWallpaper('nature')" style="padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px; background: linear-gradient(45deg, #134e5e, #71b280); color: white; cursor: pointer; border: none;">Nature</button>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;">
+              <div class="wallpaper-preview" onclick="setWallpaper('blue')" style="background: linear-gradient(45deg, #0078d4, #005a9e);" title="Blue"></div>
+              <div class="wallpaper-preview" onclick="setWallpaper('purple')" style="background: linear-gradient(45deg, #667eea, #764ba2);" title="Purple"></div>
+              <div class="wallpaper-preview" onclick="setWallpaper('green')" style="background: linear-gradient(45deg, #11998e, #38ef7d);" title="Green"></div>
+              <div class="wallpaper-preview" onclick="setWallpaper('orange')" style="background: linear-gradient(45deg, #f093fb, #f5576c);" title="Orange"></div>
+              <div class="wallpaper-preview" onclick="setWallpaper('dark')" style="background: linear-gradient(45deg, #2c3e50, #34495e);" title="Dark"></div>
+              <div class="wallpaper-preview" onclick="setWallpaper('nature')" style="background: linear-gradient(45deg, #134e5e, #71b280);" title="Nature"></div>
+              <div class="wallpaper-preview custom" onclick="uploadCustomWallpaper()" style="background: #f0f0f0; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #666;" title="Upload Custom">+</div>
             </div>
+            <input type="file" id="wallpaperUpload" class="wallpaper-upload" accept="image/*" onchange="handleWallpaperUpload(event)">
           </div>
           <div class="setting-item">
             <div>
@@ -2345,31 +2808,38 @@ C:\\Users\\User> </div>
     });
 
     // ===== Search Functionality =====
-    document.getElementById('searchBox').addEventListener('keypress', (e) => {
-      if (e.key === 'Enter') {
-        const query = e.target.value.toLowerCase();
+    // Enhanced Search with live results
+    document.getElementById('searchBox').addEventListener('input', (e) => {
+      const query = e.target.value;
+      if (query.length > 0) {
+        performSearch(query);
+      } else {
+        hideSearchPanel();
+      }
+    });
 
-        // Simple search logic
-        if (query.includes('calc')) openApp('calculator');
-        else if (query.includes('note')) openApp('notepad');
-        else if (query.includes('browser') || query.includes('edge')) openApp('browser');
-        else if (query.includes('file')) openApp('files');
-        else if (query.includes('setting')) openApp('settings');
-        else if (query.includes('photo')) openApp('photos');
-        else if (query.includes('music')) openApp('music');
-        else if (query.includes('store')) openApp('store');
-        else if (query.includes('paint')) openApp('paint');
-        else if (query.includes('terminal')) openApp('terminal');
-        else {
-          showNotification(`No results found for "${query}"`, 'info');
-        }
-
-        e.target.value = '';
+    document.getElementById('searchBox').addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        hideSearchPanel();
         e.target.blur();
       }
     });
 
+    // Close search panel when clicking outside
+    document.addEventListener('click', (e) => {
+      const searchPanel = document.getElementById('searchPanel');
+      const searchBox = document.getElementById('searchBox');
+
+      if (!searchPanel.contains(e.target) && !searchBox.contains(e.target)) {
+        hideSearchPanel();
+      }
+    });
+
     // ===== System Tray =====
+    document.getElementById('notificationIcon').addEventListener('click', () => {
+      showNotificationSettings();
+    });
+
     document.getElementById('wifiIcon').addEventListener('click', () => {
       showNotification('WiFi: Connected', 'info');
     });
@@ -2380,6 +2850,10 @@ C:\\Users\\User> </div>
 
     document.getElementById('batteryIcon').addEventListener('click', () => {
       showNotification('Battery: 85% remaining', 'info');
+    });
+
+    document.getElementById('taskbarTime').addEventListener('click', () => {
+      showCalendar();
     });
 
     // ===== Keyboard Shortcuts =====
@@ -2416,6 +2890,411 @@ C:\\Users\\User> </div>
       }
     });
 
+    // ===== Search Functionality =====
+    let searchResults = [];
+    const searchableItems = [
+      { name: 'Calculator', type: 'app', icon: '🔢', description: 'Perform calculations', action: () => openApp('calculator') },
+      { name: 'Notepad', type: 'app', icon: '📝', description: 'Create and edit text documents', action: () => openApp('notepad') },
+      { name: 'File Explorer', type: 'app', icon: '📁', description: 'Browse files and folders', action: () => openApp('files') },
+      { name: 'Settings', type: 'app', icon: '⚙️', description: 'Configure system settings', action: () => openApp('settings') },
+      { name: 'Microsoft Edge', type: 'app', icon: '🌐', description: 'Browse the web', action: () => openApp('browser') },
+      { name: 'Photos', type: 'app', icon: '📷', description: 'View and organize photos', action: () => openApp('photos') },
+      { name: 'Music', type: 'app', icon: '🎵', description: 'Play music and audio files', action: () => openApp('music') },
+      { name: 'Paint', type: 'app', icon: '🎨', description: 'Create and edit images', action: () => openApp('paint') },
+      { name: 'Terminal', type: 'app', icon: '💻', description: 'Command line interface', action: () => openApp('terminal') },
+      { name: 'Microsoft Store', type: 'app', icon: '🏪', description: 'Download apps and games', action: () => openApp('store') },
+      { name: 'Documents', type: 'folder', icon: '📁', description: 'Personal documents folder', action: () => { openApp('files'); openFolder('Documents'); } },
+      { name: 'Pictures', type: 'folder', icon: '📁', description: 'Photos and images folder', action: () => { openApp('files'); openFolder('Pictures'); } },
+      { name: 'Music', type: 'folder', icon: '📁', description: 'Audio files folder', action: () => { openApp('files'); openFolder('Music'); } },
+      { name: 'Dark Mode', type: 'setting', icon: '🌙', description: 'Toggle dark mode theme', action: () => { openApp('settings'); loadSettingsCategory('system'); } },
+      { name: 'Wallpaper', type: 'setting', icon: '🖼️', description: 'Change desktop background', action: () => { openApp('settings'); loadSettingsCategory('personalization'); } },
+      { name: 'Notifications', type: 'setting', icon: '🔔', description: 'Manage notification settings', action: () => showNotificationSettings() }
+    ];
+
+    function performSearch(query) {
+      if (!query.trim()) {
+        hideSearchPanel();
+        return;
+      }
+
+      const results = searchableItems.filter(item =>
+        item.name.toLowerCase().includes(query.toLowerCase()) ||
+        item.description.toLowerCase().includes(query.toLowerCase())
+      );
+
+      displaySearchResults(results);
+    }
+
+    function displaySearchResults(results) {
+      const searchPanel = document.getElementById('searchPanel');
+      const searchResultsContainer = document.getElementById('searchResults');
+
+      if (results.length === 0) {
+        searchResultsContainer.innerHTML = '<div style="padding: 20px; text-align: center; color: #666;">No results found</div>';
+      } else {
+        searchResultsContainer.innerHTML = results.map(result => `
+          <div class="search-result-item" onclick="executeSearchResult('${result.name}')">
+            <div class="search-result-icon">${result.icon}</div>
+            <div class="search-result-info">
+              <div class="search-result-title">${result.name}</div>
+              <div class="search-result-description">${result.description}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      searchPanel.style.display = 'flex';
+      searchResults = results;
+    }
+
+    function executeSearchResult(name) {
+      const result = searchResults.find(r => r.name === name);
+      if (result && result.action) {
+        result.action();
+        hideSearchPanel();
+      }
+    }
+
+    function hideSearchPanel() {
+      document.getElementById('searchPanel').style.display = 'none';
+      document.getElementById('searchBox').value = '';
+    }
+
+    // ===== Calendar Functionality =====
+    let currentCalendarDate = new Date();
+
+    function initializeCalendar() {
+      updateCalendarDisplay();
+    }
+
+    function updateCalendarDisplay() {
+      const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'];
+
+      document.getElementById('currentMonth').textContent =
+        `${monthNames[currentCalendarDate.getMonth()]} ${currentCalendarDate.getFullYear()}`;
+
+      generateCalendarDays();
+    }
+
+    function generateCalendarDays() {
+      const grid = document.getElementById('calendarGrid');
+      const year = currentCalendarDate.getFullYear();
+      const month = currentCalendarDate.getMonth();
+
+      // Clear existing days
+      grid.innerHTML = '';
+
+      // Add day headers
+      const dayHeaders = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      dayHeaders.forEach(day => {
+        const header = document.createElement('div');
+        header.className = 'calendar-day';
+        header.style.fontWeight = 'bold';
+        header.style.background = '#f0f0f0';
+        header.textContent = day;
+        grid.appendChild(header);
+      });
+
+      // Get first day of month and number of days
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const today = new Date();
+
+      // Add empty cells for days before month starts
+      for (let i = 0; i < firstDay; i++) {
+        const emptyDay = document.createElement('div');
+        emptyDay.className = 'calendar-day other-month';
+        grid.appendChild(emptyDay);
+      }
+
+      // Add days of the month
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dayElement = document.createElement('div');
+        dayElement.className = 'calendar-day';
+        dayElement.textContent = day;
+
+        // Highlight today
+        if (year === today.getFullYear() &&
+          month === today.getMonth() &&
+          day === today.getDate()) {
+          dayElement.classList.add('today');
+        }
+
+        dayElement.addEventListener('click', () => {
+          showNotification(`Selected: ${monthNames[month]} ${day}, ${year}`, 'info');
+        });
+
+        grid.appendChild(dayElement);
+      }
+    }
+
+    function showCalendar() {
+      const calendar = document.getElementById('calendarWidget');
+      calendar.style.display = calendar.style.display === 'block' ? 'none' : 'block';
+    }
+
+    // ===== File Operations =====
+    let selectedFiles = [];
+    let clipboard = { files: [], operation: null }; // 'copy' or 'cut'
+
+    function selectFile(element) {
+      // Clear previous selections if not holding Ctrl
+      if (!event.ctrlKey) {
+        document.querySelectorAll('.file-item').forEach(item => item.classList.remove('selected'));
+        selectedFiles = [];
+      }
+
+      element.classList.toggle('selected');
+      const fileName = element.dataset.fileName;
+
+      if (element.classList.contains('selected')) {
+        if (!selectedFiles.includes(fileName)) {
+          selectedFiles.push(fileName);
+        }
+      } else {
+        selectedFiles = selectedFiles.filter(name => name !== fileName);
+      }
+    }
+
+    function showFileContextMenu(event, element) {
+      event.preventDefault();
+      event.stopPropagation();
+
+      // Select the file if not already selected
+      if (!element.classList.contains('selected')) {
+        selectFile(element);
+      }
+
+      const contextMenu = document.getElementById('fileContextMenu');
+      contextMenu.style.display = 'block';
+      contextMenu.style.left = event.clientX + 'px';
+      contextMenu.style.top = event.clientY + 'px';
+
+      // Store reference to the clicked file
+      contextMenu.dataset.targetFile = element.dataset.fileName;
+      contextMenu.dataset.targetType = element.dataset.fileType;
+    }
+
+    function executeFileAction(action) {
+      const contextMenu = document.getElementById('fileContextMenu');
+      const fileName = contextMenu.dataset.targetFile;
+      const fileType = contextMenu.dataset.targetType;
+
+      switch (action) {
+        case 'open':
+          if (fileType === 'folder') {
+            openFolder(fileName);
+          } else {
+            openFile(fileName);
+          }
+          break;
+
+        case 'rename':
+          startRename(fileName);
+          break;
+
+        case 'copy':
+          clipboard = { files: [...selectedFiles], operation: 'copy' };
+          showNotification(`Copied ${selectedFiles.length} item(s)`, 'info');
+          break;
+
+        case 'cut':
+          clipboard = { files: [...selectedFiles], operation: 'cut' };
+          showNotification(`Cut ${selectedFiles.length} item(s)`, 'info');
+          break;
+
+        case 'delete':
+          deleteFiles(selectedFiles);
+          break;
+
+        case 'properties':
+          showFileProperties(fileName, fileType);
+          break;
+      }
+
+      contextMenu.style.display = 'none';
+    }
+
+    function startRename(fileName) {
+      const fileElement = document.querySelector(`[data-file-name="${fileName}"]`);
+      const nameSpan = fileElement.querySelector('.file-name');
+      const originalName = nameSpan.textContent;
+
+      const input = document.createElement('input');
+      input.className = 'rename-input';
+      input.value = originalName;
+      input.style.width = '100%';
+
+      nameSpan.replaceWith(input);
+      input.focus();
+      input.select();
+
+      function finishRename() {
+        const newName = input.value.trim();
+        const newSpan = document.createElement('span');
+        newSpan.className = 'file-name';
+        newSpan.textContent = newName || originalName;
+
+        input.replaceWith(newSpan);
+
+        if (newName && newName !== originalName) {
+          fileElement.dataset.fileName = newName;
+          showNotification(`Renamed "${originalName}" to "${newName}"`, 'success');
+        }
+      }
+
+      input.addEventListener('blur', finishRename);
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          finishRename();
+        } else if (e.key === 'Escape') {
+          const newSpan = document.createElement('span');
+          newSpan.className = 'file-name';
+          newSpan.textContent = originalName;
+          input.replaceWith(newSpan);
+        }
+      });
+    }
+
+    function deleteFiles(fileNames) {
+      if (confirm(`Are you sure you want to delete ${fileNames.length} item(s)?`)) {
+        fileNames.forEach(fileName => {
+          const fileElement = document.querySelector(`[data-file-name="${fileName}"]`);
+          if (fileElement) {
+            fileElement.remove();
+          }
+        });
+        showNotification(`Deleted ${fileNames.length} item(s)`, 'success');
+        selectedFiles = [];
+      }
+    }
+
+    function showFileProperties(fileName, fileType) {
+      const size = fileType === 'folder' ? '--' : Math.floor(Math.random() * 1000) + ' KB';
+      const created = new Date(Date.now() - Math.random() * 30 * 24 * 60 * 60 * 1000).toLocaleDateString();
+
+      alert(`Properties of "${fileName}":\n\nType: ${fileType}\nSize: ${size}\nCreated: ${created}`);
+    }
+
+    function createNewFolder() {
+      const name = prompt('Folder name:') || 'New Folder';
+      const filesList = document.getElementById('filesList');
+
+      const folderElement = document.createElement('div');
+      folderElement.className = 'file-item';
+      folderElement.dataset.fileType = 'folder';
+      folderElement.dataset.fileName = name;
+      folderElement.onclick = () => selectFile(folderElement);
+      folderElement.ondblclick = () => openFolder(name);
+      folderElement.oncontextmenu = (e) => showFileContextMenu(e, folderElement);
+
+      folderElement.innerHTML = `
+        <span style="font-size: 20px;">📁</span>
+        <div class="file-details">
+          <span class="file-name">${name}</span>
+          <div>
+            <span class="file-size">--</span>
+            <span class="file-date">Just now</span>
+          </div>
+        </div>
+      `;
+
+      filesList.appendChild(folderElement);
+      showNotification(`Created folder: ${name}`, 'success');
+    }
+
+    // ===== Custom Wallpaper Upload =====
+    function uploadCustomWallpaper() {
+      document.getElementById('wallpaperUpload').click();
+    }
+
+    function handleWallpaperUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        showNotification('Please select an image file', 'error');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const imageUrl = e.target.result;
+
+        // Apply custom wallpaper
+        const wallpaperEl = document.getElementById('wallpaper');
+        wallpaperEl.style.backgroundImage = `url(${imageUrl})`;
+        wallpaperEl.style.backgroundSize = 'cover';
+        wallpaperEl.style.backgroundPosition = 'center';
+        wallpaperEl.className = 'wallpaper custom';
+
+        // Save to storage
+        storage.set('customWallpaper', imageUrl);
+        storage.set('currentWallpaper', 'custom');
+
+        showNotification('Custom wallpaper applied!', 'success');
+      };
+
+      reader.readAsDataURL(file);
+    }
+
+    // ===== Notification Settings =====
+    let notificationSettings = {
+      app: true,
+      system: true,
+      file: true,
+      music: true
+    };
+
+    function showNotificationSettings() {
+      const panel = document.getElementById('notificationSettings');
+      panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+
+      // Load saved settings
+      const saved = storage.get('notificationSettings', notificationSettings);
+      notificationSettings = { ...notificationSettings, ...saved };
+
+      // Update toggles
+      Object.keys(notificationSettings).forEach(key => {
+        const toggle = document.getElementById(`${key}Notifications`);
+        if (toggle) {
+          toggle.classList.toggle('on', notificationSettings[key]);
+        }
+      });
+    }
+
+    function closeNotificationSettings() {
+      document.getElementById('notificationSettings').style.display = 'none';
+    }
+
+    function toggleNotificationSetting(type) {
+      notificationSettings[type] = !notificationSettings[type];
+      const toggle = document.getElementById(`${type}Notifications`);
+      toggle.classList.toggle('on', notificationSettings[type]);
+
+      storage.set('notificationSettings', notificationSettings);
+      showNotification(`${type.charAt(0).toUpperCase() + type.slice(1)} notifications ${notificationSettings[type] ? 'enabled' : 'disabled'}`, 'info');
+    }
+
+    // Enhanced showNotification function
+    const originalShowNotification = showNotification;
+    function showNotification(message, type = 'info', duration = 3000) {
+      // Check if notifications are enabled for this type
+      const typeMap = {
+        'success': 'app',
+        'info': 'system',
+        'error': 'system'
+      };
+
+      const settingType = typeMap[type] || 'system';
+      if (!notificationSettings[settingType]) {
+        return; // Don't show notification if disabled
+      }
+
+      originalShowNotification(message, type, duration);
+    }
+
     // ===== Auto-save functionality =====
     setInterval(() => {
       if (!locked && storage.get('autoSave', true)) {
@@ -2434,7 +3313,60 @@ C:\\Users\\User> </div>
 
     // Load saved wallpaper
     const savedWallpaper = storage.get('currentWallpaper', 'blue');
-    document.getElementById('wallpaper').className = `wallpaper ${savedWallpaper}`;
+    if (savedWallpaper === 'custom') {
+      const customWallpaper = storage.get('customWallpaper');
+      if (customWallpaper) {
+        const wallpaperEl = document.getElementById('wallpaper');
+        wallpaperEl.style.backgroundImage = `url(${customWallpaper})`;
+        wallpaperEl.style.backgroundSize = 'cover';
+        wallpaperEl.style.backgroundPosition = 'center';
+        wallpaperEl.className = 'wallpaper custom';
+      }
+    } else {
+      document.getElementById('wallpaper').className = `wallpaper ${savedWallpaper}`;
+    }
+
+    // Initialize calendar
+    initializeCalendar();
+
+    // Calendar navigation
+    document.getElementById('prevMonth').addEventListener('click', () => {
+      currentCalendarDate.setMonth(currentCalendarDate.getMonth() - 1);
+      updateCalendarDisplay();
+    });
+
+    document.getElementById('nextMonth').addEventListener('click', () => {
+      currentCalendarDate.setMonth(currentCalendarDate.getMonth() + 1);
+      updateCalendarDisplay();
+    });
+
+    // File context menu event listeners
+    document.querySelectorAll('.file-context-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const action = item.dataset.action;
+        executeFileAction(action);
+      });
+    });
+
+    // Hide context menus when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.file-context-menu')) {
+        document.getElementById('fileContextMenu').style.display = 'none';
+      }
+      if (!e.target.closest('.context-menu')) {
+        document.getElementById('contextMenu').style.display = 'none';
+      }
+      if (!e.target.closest('.calendar-widget') && !e.target.closest('#taskbarTime')) {
+        document.getElementById('calendarWidget').style.display = 'none';
+      }
+      if (!e.target.closest('.notification-settings') && !e.target.closest('#notificationIcon')) {
+        document.getElementById('notificationSettings').style.display = 'none';
+      }
+    });
+
+    // Load notification settings
+    const savedNotificationSettings = storage.get('notificationSettings', notificationSettings);
+    notificationSettings = { ...notificationSettings, ...savedNotificationSettings };
 
     // Welcome message after unlock
     setTimeout(() => {
