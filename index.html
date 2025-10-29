@@ -790,11 +790,11 @@
     /* Search Panel */
     .search-panel {
       position: absolute;
-      top: 48px;
+      top: 50px;
       left: 50%;
       transform: translateX(-50%);
-      width: 600px;
-      max-height: 400px;
+      width: 500px;
+      max-height: 350px;
       background: var(--card);
       border: 1px solid #ccc;
       border-radius: var(--radius);
@@ -802,6 +802,19 @@
       display: none;
       flex-direction: column;
       z-index: 200;
+      animation: slideDown 0.2s ease;
+    }
+
+    @keyframes slideDown {
+      from {
+        transform: translateX(-50%) translateY(-10px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+      }
     }
 
     .search-panel-header {
@@ -1149,7 +1162,9 @@
       }
 
       .search-panel {
-        width: 90vw;
+        width: 90%;
+        left: 5%;
+        transform: none;
       }
 
       .calendar-widget {
@@ -1344,6 +1359,14 @@
                 </div>
               </div>
 
+              <!-- Search Panel -->
+              <div class="search-panel" id="searchPanel">
+                <div class="search-panel-header">Search Results</div>
+                <div class="search-results" id="searchResults">
+                  <!-- Search results will be populated here -->
+                </div>
+              </div>
+
             </section>
 
           </div>
@@ -1351,14 +1374,6 @@
       </div>
       <div class="hinge"></div>
       <div class="base"></div>
-    </div>
-  </div>
-
-  <!-- Search Panel -->
-  <div class="search-panel" id="searchPanel">
-    <div class="search-panel-header">Search Results</div>
-    <div class="search-results" id="searchResults">
-      <!-- Search results will be populated here -->
     </div>
   </div>
 
